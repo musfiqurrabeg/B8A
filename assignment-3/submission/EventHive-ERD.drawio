@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="eventhive" name="EventHive ERD">
+    <mxGraphModel grid="0" page="1" pageWidth="1400" pageHeight="1060" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="EventHive · Entity relationship diagram" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=29;fontColor=#142633;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="14" width="900" height="44" />
+        </mxCell>
+        <mxCell id="subtitle" value="PostgreSQL · Assignment 3" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#465766;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="41" y="60" width="900" height="23" />
+        </mxCell>
+        <mxCell id="legend" value="All fields are required (NOT NULL).  PK = primary key.  FK = foreign key.  UK = unique key." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#465766;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="41" y="87" width="1220" height="26" />
+        </mxCell>
+        <mxCell id="users" value="users" style="swimlane;horizontal=1;startSize=40;rounded=0;html=0;fillColor=#164D60;swimlaneFillColor=#FFFFFF;strokeColor=#BECBD4;fontColor=#FFFFFF;fontSize=18;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="132" width="438" height="278" />
+        </mxCell>
+        <mxCell id="users.id" value="[PK] id  ·  INTEGER  ·  Generated identity" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="0" y="40" width="438" height="34" />
+        </mxCell>
+        <mxCell id="users.name" value="name  ·  TEXT" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="0" y="74" width="438" height="34" />
+        </mxCell>
+        <mxCell id="users.email" value="[UK] email  ·  TEXT  ·  Unique" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="0" y="108" width="438" height="34" />
+        </mxCell>
+        <mxCell id="users.password" value="password  ·  TEXT  ·  Precomputed bcrypt hash" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="0" y="142" width="438" height="34" />
+        </mxCell>
+        <mxCell id="users.role" value="role  ·  TEXT  ·  attendee or organizer. Default attendee" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="0" y="176" width="438" height="34" />
+        </mxCell>
+        <mxCell id="users.created_at" value="created_at  ·  TIMESTAMPTZ  ·  Default CURRENT_TIMESTAMP" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="0" y="210" width="438" height="34" />
+        </mxCell>
+        <mxCell id="users.updated_at" value="updated_at  ·  TIMESTAMPTZ  ·  Default CURRENT_TIMESTAMP. Refresh on update" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="0" y="244" width="438" height="34" />
+        </mxCell>
+        <mxCell id="events" value="events" style="swimlane;horizontal=1;startSize=40;rounded=0;html=0;fillColor=#244C7A;swimlaneFillColor=#FFFFFF;strokeColor=#BECBD4;fontColor=#FFFFFF;fontSize=18;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="132" width="540" height="448" />
+        </mxCell>
+        <mxCell id="events.id" value="[PK] id  ·  INTEGER  ·  Generated identity" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="40" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.title" value="title  ·  TEXT  ·  Titles can repeat" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="74" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.description" value="description  ·  TEXT" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="108" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.category" value="category  ·  TEXT" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="142" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.date" value="date  ·  TIMESTAMPTZ  ·  Event start time" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="176" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.location" value="location  ·  TEXT" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="210" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.total_seats" value="total_seats  ·  INTEGER  ·  Greater than zero" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="244" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.available_seats" value="available_seats  ·  INTEGER  ·  Starts at capacity. Range 0 to total_seats" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="278" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.price" value="price  ·  NUMERIC(10,2)  ·  Finite and at least zero" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="312" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.organizer_id" value="[FK] organizer_id  ·  INTEGER  ·  users.id with organizer role" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="346" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.created_at" value="created_at  ·  TIMESTAMPTZ  ·  Default CURRENT_TIMESTAMP" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="380" width="540" height="34" />
+        </mxCell>
+        <mxCell id="events.updated_at" value="updated_at  ·  TIMESTAMPTZ  ·  Default CURRENT_TIMESTAMP. Refresh on update" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="events">
+          <mxGeometry as="geometry" x="0" y="414" width="540" height="34" />
+        </mxCell>
+        <mxCell id="bookings" value="bookings" style="swimlane;horizontal=1;startSize=40;rounded=0;html=0;fillColor=#275F52;swimlaneFillColor=#FFFFFF;strokeColor=#BECBD4;fontColor=#FFFFFF;fontSize=18;fontStyle=1;fontFamily=Helvetica;align=left;spacingLeft=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="675" width="540" height="312" />
+        </mxCell>
+        <mxCell id="bookings.id" value="[PK] id  ·  INTEGER  ·  Generated identity" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="bookings">
+          <mxGeometry as="geometry" x="0" y="40" width="540" height="34" />
+        </mxCell>
+        <mxCell id="bookings.event_id" value="[FK] event_id  ·  INTEGER  ·  events.id" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="bookings">
+          <mxGeometry as="geometry" x="0" y="74" width="540" height="34" />
+        </mxCell>
+        <mxCell id="bookings.attendee_id" value="[FK] attendee_id  ·  INTEGER  ·  users.id. Cannot be the event organizer" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="bookings">
+          <mxGeometry as="geometry" x="0" y="108" width="540" height="34" />
+        </mxCell>
+        <mxCell id="bookings.tickets_booked" value="tickets_booked  ·  INTEGER  ·  At least one" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="bookings">
+          <mxGeometry as="geometry" x="0" y="142" width="540" height="34" />
+        </mxCell>
+        <mxCell id="bookings.total_price" value="total_price  ·  NUMERIC(19,2)  ·  Finite, at least zero, and fixed at booking" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="bookings">
+          <mxGeometry as="geometry" x="0" y="176" width="540" height="34" />
+        </mxCell>
+        <mxCell id="bookings.status" value="status  ·  TEXT  ·  confirmed or cancelled. Default confirmed" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="bookings">
+          <mxGeometry as="geometry" x="0" y="210" width="540" height="34" />
+        </mxCell>
+        <mxCell id="bookings.created_at" value="created_at  ·  TIMESTAMPTZ  ·  Default CURRENT_TIMESTAMP" style="rounded=0;html=0;fillColor=#EDF4F8;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="bookings">
+          <mxGeometry as="geometry" x="0" y="244" width="540" height="34" />
+        </mxCell>
+        <mxCell id="bookings.updated_at" value="updated_at  ·  TIMESTAMPTZ  ·  Default CURRENT_TIMESTAMP. Refresh on update" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#DCE5EA;fontColor=#142633;fontSize=13;fontFamily=Helvetica;align=left;spacingLeft=12;whiteSpace=wrap;" vertex="1" parent="bookings">
+          <mxGeometry as="geometry" x="0" y="278" width="540" height="34" />
+        </mxCell>
+        <mxCell id="organizes" source="users.id" target="events.organizer_id" style="edgeStyle=segmentEdgeStyle;rounded=0;strokeWidth=2;strokeColor=#436175;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="592" y="182" />
+              <mxPoint x="592" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="makes" source="users.id" target="bookings.attendee_id" style="edgeStyle=segmentEdgeStyle;rounded=0;strokeWidth=2;strokeColor=#436175;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.74;entryX=0;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="532" y="197" />
+              <mxPoint x="532" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receives" source="events.id" target="bookings.event_id" style="edgeStyle=segmentEdgeStyle;rounded=0;strokeWidth=2;strokeColor=#436175;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1295" y="189" />
+              <mxPoint x="1295" y="766" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="organizes-name" value="organizes" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="469" width="86" height="22" />
+        </mxCell>
+        <mxCell id="makes-name" value="makes" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="552" y="775" width="76" height="22" />
+        </mxCell>
+        <mxCell id="receives-name" value="receives" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1224" y="630" width="67" height="23" />
+        </mxCell>
+        <mxCell id="organizes-one" value="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="156" width="40" height="21" />
+        </mxCell>
+        <mxCell id="organizes-many" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="634" y="502" width="40" height="21" />
+        </mxCell>
+        <mxCell id="makes-one" value="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="202" width="40" height="21" />
+        </mxCell>
+        <mxCell id="makes-many" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="634" y="806" width="40" height="21" />
+        </mxCell>
+        <mxCell id="receives-one" value="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1249" y="163" width="40" height="21" />
+        </mxCell>
+        <mxCell id="receives-many" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#295367;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1261" y="771" width="40" height="21" />
+        </mxCell>
+        <mxCell id="rules-title" value="Business rules" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=20;fontColor=#142633;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="464" width="400" height="31" />
+        </mxCell>
+        <mxCell id="rule-0" value="An organizer runs zero or more events. Attendees and organizers can book, and organizers can only book events run by someone else." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#263745;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="509" width="425" height="57" />
+        </mxCell>
+        <mxCell id="rule-1" value="Attendance is many-to-many through bookings. A user may make multiple bookings for the same event." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#263745;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="581" width="425" height="57" />
+        </mxCell>
+        <mxCell id="rule-2" value="A confirmed booking reserves its ticket quantity. Reject it if too few seats remain." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#263745;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="653" width="425" height="57" />
+        </mxCell>
+        <mxCell id="rule-3" value="Cancellation restores seats and keeps the booking history. Sales and revenue include confirmed bookings only." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#263745;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="725" width="425" height="57" />
+        </mxCell>
+        <mxCell id="rule-4" value="The booking total uses the ticket price at booking time. Changing an event price leaves earlier totals intact." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#263745;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="797" width="425" height="57" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
